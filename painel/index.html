@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://gnunesdias76-del.github.io; base-uri 'self'; form-action 'none'; object-src 'none'" />
+<meta name="theme-color" content="#06202A" />
+<title>KORA · Acesso restrito</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+:root{--ice:#F3FBFD;--cyan:#00C4E6;--cyan-d:#0791AE;--navy:#06202A;--navy2:#0B2D3A;--mute:#4F6B75;--line:#D5EEF4;--ok:#12B886;--warn:#F59F00;--bad:#E8505B;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ice);color:var(--navy);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.hex{width:34px;height:34px;flex:none}
+
+/* ---------- tela de bloqueio ---------- */
+#lock{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:
+ radial-gradient(circle at 15% 20%,rgba(0,196,230,.28),transparent 42%),radial-gradient(circle at 85% 85%,rgba(0,196,230,.18),transparent 45%),var(--navy)}
+.lock-card{width:100%;max-width:400px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:36px 30px;color:#fff;
+ backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.35);animation:sobe .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}}
+.lock-top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.lock-top b{font:900 24px 'Inter Tight';letter-spacing:.02em}
+.lock-card h1{font:800 26px/1.15 'Inter Tight';margin:6px 0 8px}
+.lock-card p{color:rgba(255,255,255,.65);font-size:14.5px;line-height:1.5;margin-bottom:22px}
+.campo{position:relative}
+.campo input{width:100%;padding:15px 48px 15px 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:500 16px Inter;outline:none;transition:.2s}
+.campo input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,196,230,.18)}
+.olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:rgba(255,255,255,.6);transition:.2s}
+.olho:hover{background:rgba(255,255,255,.08);color:#fff}
+.entrar{margin-top:14px;width:100%;padding:15px;border-radius:12px;background:var(--cyan);color:var(--navy);font:800 16px 'Inter Tight';display:flex;gap:10px;align-items:center;justify-content:center;transition:.2s;position:relative;overflow:hidden}
+.entrar:hover{background:#2ad4f0;transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,196,230,.35)}
+.entrar:disabled{opacity:.7;transform:none;cursor:wait}
+.msg{min-height:22px;margin-top:12px;font-size:14px;color:#ff9aa2}
+.treme{animation:treme .4s}
+@keyframes treme{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.voltar{display:inline-block;margin-top:18px;color:rgba(255,255,255,.55);font-size:13.5px;text-decoration:none}
+.voltar:hover{color:var(--cyan)}
+
+/* ---------- painel ---------- */
+#app{display:none;overflow-x:clip}
+.q[hidden]{display:none!important}
+.abas{scrollbar-width:none}.abas::-webkit-scrollbar{display:none}
+@media(max-width:620px){.top .info{order:5;width:100%;text-align:left;margin:0}.tb{padding:8px 11px}}
+.top{position:sticky;top:0;z-index:5;background:rgba(6,32,42,.96);backdrop-filter:blur(8px);color:#fff}
+.top-in{max-width:1240px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto}.marca b{font:900 20px 'Inter Tight'}.marca small{color:var(--cyan)}
+.top .info{color:rgba(255,255,255,.6);font-size:13px;text-align:right}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:14px;transition:.2s}
+.tb:hover{border-color:var(--cyan);background:rgba(0,196,230,.12);transform:translateY(-1px)}
+.tb svg{transition:transform .5s}.tb.girando svg{transform:rotate(360deg)}
+.abas{max-width:1240px;margin:auto;padding:0 22px;display:flex;gap:4px;overflow-x:auto}
+.aba{padding:12px 16px;color:rgba(255,255,255,.62);font-weight:600;font-size:14.5px;border-bottom:3px solid transparent;white-space:nowrap;transition:.2s}
+.aba:hover{color:#fff;background:rgba(255,255,255,.05)}
+.aba.on{color:#fff;border-color:var(--cyan)}
+.aba .q{display:inline-block;min-width:20px;padding:1px 6px;margin-left:6px;border-radius:20px;background:var(--bad);color:#fff;font-size:11.5px}
+main{max-width:1240px;margin:auto;padding:24px 22px 60px}
+.view{display:none;animation:sobe .45s cubic-bezier(.2,.8,.2,1)}.view.on{display:block}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:980px){.c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+@media(max-width:560px){.c3{grid-column:span 12}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;min-width:0}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(6,32,42,.08);border-color:#b5e6f1}
+.card h3{font:700 13px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-d);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.kpi .v{font:800 34px/1 'Inter Tight';font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--mute);font-size:13.5px;margin-top:8px}
+.kpi .ic{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--ice);color:var(--cyan-d);transition:.25s}
+.card:hover .ic{background:var(--cyan);color:var(--navy);transform:rotate(-8deg) scale(1.06)}
+.kpi.escuro{background:var(--navy);color:#fff;border-color:var(--navy)}.kpi.escuro .l{color:rgba(255,255,255,.6)}.kpi.escuro .ic{background:rgba(255,255,255,.08);color:var(--cyan)}
+.barra{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.barra i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--cyan-d),var(--cyan));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.sub{color:var(--mute);font-size:13.5px;line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:30px;font-weight:700;font-size:13px}
+.pill.ok{background:#e3f8f1;color:#0b8a64}.pill.bad{background:#fde8ea;color:#c42d38}.pill.warn{background:#fff4dc;color:#9a6400}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 20%,transparent)}
+.pill.ok .dot{animation:pulsa 2s infinite}@keyframes pulsa{50%{box-shadow:0 0 0 7px transparent}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:12.5px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+tr{transition:background .15s}tbody tr:hover{background:var(--ice)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.vazio{color:var(--mute);padding:18px 6px;text-align:center;font-size:14px}
+.chart{position:relative;height:200px;display:flex;align-items:flex-end;gap:4px;padding-top:10px}
+.chart .b{flex:1;min-width:4px;background:linear-gradient(180deg,var(--cyan),var(--cyan-d));border-radius:6px 6px 2px 2px;position:relative;transition:filter .2s,transform .2s;transform-origin:bottom;animation:cresce .9s cubic-bezier(.2,.8,.2,1) both}
+.chart .b.zero{background:var(--line);height:3px!important}
+.chart .b:hover{filter:brightness(1.12);transform:scaleY(1.03)}
+@keyframes cresce{from{transform:scaleY(0)}}
+.chart .b .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:6px 10px;border-radius:8px;font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s}
+.chart .b:hover .tip{opacity:1}
+.eixo{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:8px}
+.donut{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.donut svg circle{transition:stroke-width .2s}.donut svg circle:hover{stroke-width:16}
+.leg div{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.leg i{width:12px;height:12px;border-radius:4px}
+.log{background:var(--navy);color:#bfe9f3;border-radius:12px;padding:14px;font:12.5px/1.6 'JetBrains Mono',monospace;max-height:320px;overflow:auto;white-space:pre-wrap}
+.item{display:flex;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line);transition:background .15s}
+.item:hover{background:var(--ice)}.item .t{font-weight:600}.item .s{color:var(--mute);font-size:13px;margin-top:3px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 14px 'Inter Tight';flex:none;background:var(--ice);color:var(--cyan-d)}
+.av.bad{background:#fde8ea;color:#c42d38}.av.warn{background:#fff4dc;color:#9a6400}
+.aviso{display:flex;gap:10px;align-items:flex-start;background:#fff8e6;border:1px solid #ffe2a3;color:#7a5200;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.rodape{color:var(--mute);font-size:12.5px;text-align:center;margin-top:30px}
+.tarefa{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tarefa:last-child{border:0}
+</style>
+</head>
+<body>
+
+<!-- ===== Bloqueio ===== -->
+<section id="lock">
+  <form class="lock-card" id="form" autocomplete="off">
+    <div class="lock-top">
+      <svg class="hex" viewBox="0 0 52 52"><path d="M26 2 L48 14 L48 38 L26 50 L4 38 L4 14 Z" fill="#00C4E6"/><path d="M18 17 L18 35 M18 26 L33 17 M18 26 L34 35" stroke="#F3FBFD" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+      <b>KORA</b>
+    </div>
+    <span class="mono" style="color:var(--cyan)">// área restrita</span>
+    <h1>Painel de controle</h1>
+    <p>Digite o código de acesso para abrir o painel.</p>
+    <div class="campo">
+      <input id="codigo" type="password" placeholder="Código de acesso" aria-label="Código de acesso" autocomplete="current-password" required />
+      <button type="button" class="olho" id="olho" aria-label="Mostrar código">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <button class="entrar" id="entrar" type="submit">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span>Entrar</span>
+    </button>
+    <div class="msg" id="msg" role="alert"></div>
+    <a class="voltar" href="../">← Voltar para o site</a>
+  </form>
+</section>
+
+<!-- ===== Painel ===== -->
+<div id="app">
+  <header class="top">
+    <div class="top-in">
+      <div class="marca">
+        <svg class="hex" viewBox="0 0 52 52"><path d="M26 2 L48 14 L48 38 L26 50 L4 38 L4 14 Z" fill="#00C4E6"/><path d="M18 17 L18 35 M18 26 L33 17 M18 26 L34 35" stroke="#06202A" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+        <b>KORA</b><small class="mono">painel</small>
+      </div>
+      <div class="info">Dados de <b id="gerado" style="color:#fff">—</b><br><span id="idade"></span></div>
+      <button class="tb" id="recarregar" title="Buscar dados novos">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Atualizar
+      </button>
+      <button class="tb" id="sair" title="Trancar o painel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar
+      </button>
+    </div>
+    <nav class="abas" id="abas">
+      <button class="aba on" data-v="geral">Visão geral</button>
+      <button class="aba" data-v="disparo">Disparo de e-mails</button>
+      <button class="aba" data-v="caixa">Respostas e devoluções<span class="q" id="qcaixa" hidden></span></button>
+      <button class="aba" data-v="site">Site</button>
+      <button class="aba" data-v="sistema">Automação e skills</button>
+    </nav>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var URL_DADOS = location.hostname === 'sistemakora.com.br'
+    ? 'https://gnunesdias76-del.github.io/painel-kora-dados/dados.enc.json'
+    : 'dados.enc.json';
+  var chave = null, dados = null, timer = null;
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- utilitários ---------- */
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function n(v){ return Number(v || 0).toLocaleString('pt-BR'); }
+  function b64(s){ var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function dia(iso){ var p = String(iso).split('-'); return p.length === 3 ? p[2] + '/' + p[1] : iso; }
+  function quando(s){ if (!s) return ''; var p = s.split(' '); return dia(p[0]) + (p[1] ? ' ' + p[1] : ''); }
+  var ICON = {
+    mail:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    send:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>',
+    clock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    globe:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+    stop:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>',
+    chat:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>',
+    user:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'
+  };
+
+  /* ---------- criptografia (o código nunca sai do navegador) ---------- */
+  function baixar(){
+    return fetch(URL_DADOS + '?t=' + Date.now(), {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('rede'); return r.json();
+    });
+  }
+  function derivar(codigo, pacote){
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(codigo), 'PBKDF2', false, ['deriveKey']).then(function(k){
+      return crypto.subtle.deriveKey({name:'PBKDF2', hash:'SHA-256', salt:b64(pacote.sal), iterations:pacote.iter}, k, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    });
+  }
+  function abrir(k, pacote){
+    return crypto.subtle.decrypt({name:'AES-GCM', iv:b64(pacote.iv)}, k, b64(pacote.dados)).then(function(buf){
+      return JSON.parse(new TextDecoder().decode(buf));
+    });
+  }
+  var codigoMem = null;  // fica só na memória desta aba; some ao trancar ou fechar
+  function carregar(codigo){
+    return baixar().then(function(p){
+      return derivar(codigo, p).then(function(k){ return abrir(k, p); });
+    });
+  }
+
+  /* ---------- bloqueio ---------- */
+  $('olho').onclick = function(){ var i = $('codigo'); i.type = i.type === 'password' ? 'text' : 'password'; i.focus(); };
+  $('form').onsubmit = function(ev){
+    ev.preventDefault();
+    var c = $('codigo').value, btn = $('entrar');
+    if (!c) return;
+    btn.disabled = true; btn.querySelector('span').textContent = 'Verificando…'; $('msg').textContent = '';
+    carregar(c).then(function(d){
+      codigoMem = c; $('codigo').value = ''; dados = d;
+      $('lock').style.display = 'none'; $('app').style.display = 'block';
+      render(); clearInterval(timer); timer = setInterval(atualizar, 5 * 60 * 1000);
+    }).catch(function(e){
+      $('msg').textContent = e && e.message === 'rede' ? 'Não consegui baixar os dados. Verifique a internet.' : 'Código incorreto.';
+      var f = $('form'); f.classList.remove('treme'); void f.offsetWidth; f.classList.add('treme');
+    }).then(function(){ btn.disabled = false; btn.querySelector('span').textContent = 'Entrar'; });
+  };
+  $('sair').onclick = function(){
+    codigoMem = null; dados = null; clearInterval(timer); $('main').innerHTML = '';
+    $('app').style.display = 'none'; $('lock').style.display = 'grid'; $('codigo').focus();
+  };
+  function atualizar(){
+    if (!codigoMem) return;
+    var b = $('recarregar'); b.classList.add('girando');
+    carregar(codigoMem).then(function(d){ dados = d; render(); }).catch(function(){}).then(function(){ setTimeout(function(){ b.classList.remove('girando'); }, 500); });
+  }
+  $('recarregar').onclick = atualizar;
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) atualizar(); });
+
+  /* ---------- abas ---------- */
+  var vista = 'geral';
+  $('abas').onclick = function(ev){
+    var b = ev.target.closest('.aba'); if (!b) return;
+    vista = b.dataset.v;
+    [].forEach.call(document.querySelectorAll('.aba'), function(x){ x.classList.toggle('on', x === b); });
+    [].forEach.call(document.querySelectorAll('.view'), function(x){ x.classList.toggle('on', x.id === 'v-' + vista); });
+    scrollTo({top:0, behavior:'smooth'});
+  };
+
+  /* ---------- componentes ---------- */
+  function kpi(cls, icon, valor, rotulo){
+    return '<div class="card kpi ' + cls + '"><div class="ic">' + ICON[icon] + '</div><div class="v" data-n="' + Number(valor || 0) + '">0</div><div class="l">' + esc(rotulo) + '</div></div>';
+  }
+  function grafico(pontos, sufixo){
+    if (!pontos.length) return '<div class="vazio">Sem dados ainda.</div>';
+    var mx = Math.max.apply(null, pontos.map(function(p){ return p[1]; }).concat([1]));
+    return '<div class="chart">' + pontos.map(function(p, i){
+      var h = p[1] / mx * 100;
+      return '<div class="b' + (p[1] ? '' : ' zero') + '" style="height:' + h + '%;animation-delay:' + (i * 25) + 'ms"><span class="tip">' + esc(p[0]) + ' · ' + n(p[1]) + ' ' + sufixo + '</span></div>';
+    }).join('') + '</div><div class="eixo"><span>' + esc(pontos[0][0]) + '</span><span>máx. ' + n(mx) + '</span><span>' + esc(pontos[pontos.length - 1][0]) + '</span></div>';
+  }
+  function ultimosDias(mapa, qtd){
+    var out = [], hoje = new Date();
+    for (var i = qtd - 1; i >= 0; i--){
+      var d = new Date(hoje); d.setDate(d.getDate() - i);
+      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      out.push([dia(iso), mapa[iso] || 0]);
+    }
+    return out;
+  }
+  function rosca(partes){
+    var tot = partes.reduce(function(a, p){ return a + p[1]; }, 0);
+    if (!tot) return '<div class="vazio">Sem envios ainda.</div>';
+    var cores = ['#00C4E6', '#0791AE', '#06202A', '#7FDCEB'], ac = 0, r = 50, C = 2 * Math.PI * r;
+    var arcos = partes.map(function(p, i){
+      var f = p[1] / tot, s = '<circle cx="70" cy="70" r="' + r + '" fill="none" stroke="' + cores[i % 4] + '" stroke-width="13" stroke-dasharray="' + (f * C) + ' ' + C + '" stroke-dashoffset="' + (-ac * C) + '" transform="rotate(-90 70 70)"><title>' + esc(p[0]) + ': ' + n(p[1]) + '</title></circle>';
+      ac += f; return s;
+    }).join('');
+    return '<div class="donut"><svg width="140" height="140" viewBox="0 0 140 140">' + arcos + '<text x="70" y="68" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="24" fill="#06202A">' + n(tot) + '</text><text x="70" y="88" text-anchor="middle" font-size="11" fill="#4F6B75">enviados</text></svg><div class="leg">' +
+      partes.map(function(p, i){ return '<div><i style="background:' + cores[i % 4] + '"></i>' + esc(p[0]) + ' — <b>' + n(p[1]) + '</b> (' + Math.round(p[1] / tot * 100) + '%)</div>'; }).join('') + '</div></div>';
+  }
+  function tabela(cab, linhas, vazio){
+    if (!linhas.length) return '<div class="vazio">' + esc(vazio) + '</div>';
+    return '<table><thead><tr>' + cab.map(function(c){ return '<th' + (c[1] ? ' class="num"' : '') + '>' + esc(c[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      linhas.map(function(l){ return '<tr>' + l.map(function(v, i){ return '<td' + (cab[i][1] ? ' class="num"' : '') + '>' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  function lista(itens, tipo, vazio){
+    if (!itens.length) return '<div class="vazio">' + esc(vazio) + '</div>';
+    return itens.map(function(x){
+      return '<div class="item"><div class="av ' + tipo + '">' + esc((x.email || '?').charAt(0).toUpperCase()) + '</div><div><div class="t">' + esc(x.email) +
+        (x.spam ? ' <span class="pill warn" style="padding:1px 8px;font-size:11px">caiu no spam</span>' : '') + '</div><div class="s">' +
+        esc(quando(x.quando)) + (x.assunto ? ' · ' + esc(x.assunto) : '') + '</div>' + (x.trecho ? '<div class="s">“' + esc(x.trecho) + '”</div>' : '') + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- tela ---------- */
+  function render(){
+    var D = dados, d = D.disparo, s = D.site, cx = D.caixa || {}, cad = D.cadastros || {};
+    $('gerado').textContent = quando(D.gerado);
+    var min = Math.round((Date.now() - new Date(D.gerado.replace(' ', 'T'))) / 60000);
+    $('idade').textContent = min < 1 ? 'agora mesmo' : 'há ' + min + ' min · atualiza a cada 30 min';
+    var nSair = (cx.sair || []).length, nDev = (cx.devolvidos || []).length, nResp = (cx.respostas || []).length;
+    $('qcaixa').hidden = !(nSair + nResp); $('qcaixa').textContent = nSair + nResp;
+    var pct = d.total ? d.enviados / d.total * 100 : 0, pctHoje = d.limite ? Math.min(100, d.hoje / d.limite * 100) : 0;
+    var siteP = s.ok ? '<span class="pill ok"><span class="dot"></span>No ar</span>' : '<span class="pill bad"><span class="dot"></span>Fora do ar</span>';
+    var tarefasOk = D.tarefas.every(function(t){ return t.ok; });
+    var avisoCx = cx.ok ? '' : '<div class="aviso">⚠️ Não consegui ler a caixa de e-mail nesta atualização (' + esc(cx.motivo || '') + ').</div>';
+    var avisoCad = cad.ok ? '' : '<div class="aviso">ℹ️ Cadastros feitos no site: aguardando atualizar o Apps Script do formulário para aparecerem aqui.</div>';
+
+    var html = '';
+    /* --- visão geral --- */
+    html += '<section class="view" id="v-geral"><div class="grid">' +
+      kpi('escuro c3', 'send', d.enviados, 'e-mails enviados no total') +
+      kpi('c3', 'clock', d.hoje, 'enviados hoje (limite ' + d.limite + ')') +
+      kpi('c3', 'chat', nResp, 'respostas de contadores') +
+      kpi('c3', 'stop', nSair, 'pediram para sair') +
+      '<div class="card c8"><h3>' + ICON.send + 'Envios por dia</h3>' + grafico(ultimosDias(d.por_dia, 21), 'enviados') + '</div>' +
+      '<div class="card c4"><h3>' + ICON.globe + 'Saúde geral</h3>' +
+        '<div class="tarefa"><span>Site sistemakora.com.br</span>' + siteP + '</div>' +
+        '<div class="tarefa"><span>Envio automático</span>' + (tarefasOk ? '<span class="pill ok"><span class="dot"></span>Funcionando</span>' : '<span class="pill bad"><span class="dot"></span>Verificar</span>') + '</div>' +
+        '<div class="tarefa"><span>Caixa de e-mail</span>' + (cx.ok ? '<span class="pill ok"><span class="dot"></span>Lida</span>' : '<span class="pill warn"><span class="dot"></span>Sem leitura</span>') + '</div>' +
+        '<div class="tarefa"><span>Devoluções</span><b>' + n(nDev) + '</b></div>' +
+        '<div class="tarefa"><span>Próximo lote</span><b>' + esc((D.tarefas[0] || {}).proxima || '—') + '</b></div></div>' +
+      '<div class="card c12"><h3>' + ICON.mail + 'Andamento da lista de contadores</h3>' +
+        '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b style="font:800 22px Inter Tight">' + pct.toFixed(1).replace('.', ',') + '% enviado</b><span class="sub">' + n(d.enviados) + ' de ' + n(d.total) + ' · faltam ' + n(d.pendentes) + '</span></div>' +
+        '<div class="barra"><i data-w="' + pct + '"></i></div>' +
+        '<div class="sub">Fase de aquecimento <b>' + esc(d.fase.nome) + '</b>: lote de ' + d.lote + ' a cada 4 h, até ' + d.limite + ' por dia. Nesse ritmo a lista termina em ~' + n(d.dias_para_terminar) + ' dias.</div></div>' +
+      '</div></section>';
+
+    /* --- disparo --- */
+    html += '<section class="view" id="v-disparo"><div class="grid">' +
+      kpi('c3', 'mail', d.total, 'contadores na lista') + kpi('c3', 'send', d.enviados, 'enviados') +
+      kpi('c3', 'clock', d.pendentes, 'pendentes') + kpi('c3', 'back', d.erros, 'com erro no envio') +
+      '<div class="card c6"><h3>Hoje</h3><div style="font:800 28px Inter Tight">' + d.hoje + ' <span class="sub" style="font-size:15px">de ' + d.limite + '</span></div><div class="barra"><i data-w="' + pctHoje + '"></i></div><div class="sub">Limite diário do aquecimento.</div></div>' +
+      '<div class="card c6"><h3>Modelos de e-mail</h3>' + rosca(Object.keys(d.por_modelo).sort().map(function(k){ return ['Modelo ' + k, d.por_modelo[k]]; })) + '</div>' +
+      '<div class="card c7"><h3>Últimos enviados</h3>' + tabela([['E-mail'], ['Modelo', 1], ['Quando']], d.ultimos.map(function(u){ return [u.email, u.modelo, quando(u.quando)]; }), 'Nenhum envio ainda.') + '</div>' +
+      '<div class="card c5"><h3>Histórico das rodadas</h3><div class="log">' + esc(d.log.join('\n')) + '</div></div>' +
+      (d.lista_erros.length ? '<div class="card c12"><h3>Erros de envio</h3>' + tabela([['E-mail'], ['Motivo']], d.lista_erros.map(function(x){ return [x.email, x.motivo]; }), '') + '</div>' : '') +
+      '</div></section>';
+
+    /* --- caixa --- */
+    html += '<section class="view" id="v-caixa">' + avisoCx + '<div class="grid">' +
+      kpi('c4', 'chat', nResp, 'respostas') + kpi('c4', 'stop', nSair, 'pediram para sair (SAIR)') + kpi('c4', 'back', nDev, 'e-mails devolvidos') +
+      '<div class="card c6"><h3>' + ICON.stop + 'Pediram para sair</h3>' + (nSair ? '<div class="aviso">Peça ao Claude: “descadastra esses e-mails do disparo”.</div>' : '') + lista(cx.sair || [], 'bad', 'Ninguém pediu para sair.') + '</div>' +
+      '<div class="card c6"><h3>' + ICON.chat + 'Respostas</h3>' + lista(cx.respostas || [], '', 'Nenhuma resposta ainda.') + '</div>' +
+      '<div class="card c12"><h3>' + ICON.back + 'Devolvidos (endereço não existe ou caixa cheia)</h3>' + lista(cx.devolvidos || [], 'warn', 'Nenhum e-mail devolvido.') + '</div>' +
+      '<div class="card c12 sub">Abrir o e-mail não pode ser medido de forma confiável (Gmail e Outlook bloqueiam), por isso o painel mostra o que dá para ter certeza: respostas, pedidos de saída e devoluções. Os endereços aparecem parcialmente escondidos.</div>' +
+      '</div></section>';
+
+    /* --- site --- */
+    var hist = s.historico || [];
+    html += '<section class="view" id="v-site">' + avisoCad + '<div class="grid">' +
+      '<div class="card c4"><h3>' + ICON.globe + 'Situação agora</h3><div style="margin-bottom:10px">' + siteP + '</div><div class="sub">Tempo de resposta: <b>' + n(s.itens[0].ms) + ' ms</b></div></div>' +
+      kpi('c4', 'clock', hist.reduce(function(a, h){ return a + h.verificacoes; }, 0), 'verificações registradas') +
+      kpi('c4', 'stop', hist.reduce(function(a, h){ return a + h.falhas; }, 0), 'vezes fora do ar') +
+      '<div class="card c6"><h3>O que é verificado</h3>' + tabela([['Item'], ['Código', 1], ['Tempo', 1]], s.itens.map(function(i){ return [(i.ok ? '🟢 ' : '🔴 ') + i.nome, i.codigo, i.ms + ' ms']; }), '') + '</div>' +
+      '<div class="card c6"><h3>Tempo de resposta por dia</h3>' + grafico(hist.map(function(h){ return [dia(h.dia), h.ms]; }), 'ms') + '</div>' +
+      (cad.ok ? '<div class="card c12"><h3>' + ICON.user + 'Cadastros pelo site</h3>' + grafico(ultimosDias(cad.por_dia, 30), 'cadastros') + '</div>' : '') +
+      '</div></section>';
+
+    /* --- sistema --- */
+    html += '<section class="view" id="v-sistema"><div class="grid">' +
+      '<div class="card c6"><h3>Tarefas automáticas (no PC)</h3>' + D.tarefas.map(function(t){
+        return '<div class="tarefa"><div><b>' + esc(t.nome) + '</b><div class="sub">Última: ' + esc(t.ultima) + '<br>Próxima: ' + esc(t.proxima) + '</div></div>' +
+          (t.ok ? '<span class="pill ok"><span class="dot"></span>OK</span>' : '<span class="pill bad"><span class="dot"></span>' + esc(t.status) + '</span>') + '</div>';
+      }).join('') + '<div class="sub" style="margin-top:10px">O PC precisa estar ligado para enviar e atualizar o painel.</div></div>' +
+      '<div class="card c6"><h3>Skills do Claude</h3>' + D.skills.map(function(k){
+        return '<div class="tarefa" style="align-items:flex-start"><div><b>' + esc(k.nome) + '</b><div class="sub">' + esc(k.descricao) + '</div><div class="sub">Atualizada ' + esc(k.atualizada) + '</div></div>' +
+          (k.ok ? '<span class="pill ok">ativa</span>' : '<span class="pill bad">faltando</span>') + '</div>';
+      }).join('') + '</div></div></section>';
+
+    html += '<p class="rodape">Os dados chegam criptografados e só abrem com o seu código. Ninguém além de você vê estas informações.</p>';
+    $('main').innerHTML = html;
+    var v = $('v-' + vista); if (v) v.classList.add('on');
+
+    /* animações: contadores e barras */
+    [].forEach.call(document.querySelectorAll('[data-n]'), function(el){
+      var alvo = +el.dataset.n, t0 = performance.now();
+      (function passo(t){ var f = Math.min(1, (t - t0) / 900); el.textContent = n(Math.round(alvo * (1 - Math.pow(1 - f, 3)))); if (f < 1) requestAnimationFrame(passo); })(t0);
+    });
+    requestAnimationFrame(function(){ [].forEach.call(document.querySelectorAll('[data-w]'), function(el){ el.style.width = Math.max(+el.dataset.w, +el.dataset.w > 0 ? 0.6 : 0) + '%'; }); });
+  }
+
+  $('codigo').focus();
+})();
+</script>
+</body>
+</html>
