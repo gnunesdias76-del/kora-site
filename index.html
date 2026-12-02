@@ -360,6 +360,10 @@ footer .f-bottom a{color:var(--cyan);text-decoration:none}
 .social-dock svg{width:26px;height:26px}
 .sd-wa{background:#25D366!important}
 @keyframes dockBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+/* "Em breve" nos ícones sem link */
+.social-dock a[data-soon]{position:relative;cursor:default}
+.social-dock a[data-soon]::after{content:attr(data-soon);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:6px 12px;border-radius:999px;background:var(--navy,#06202A);color:#fff;font:600 12px Inter,sans-serif;box-shadow:0 8px 20px rgba(6,32,42,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.social-dock a[data-soon]:hover::after,.social-dock a[data-soon]:focus-visible::after,.social-dock a[data-soon].show-soon::after{opacity:1;transform:translate(0,-50%)}
   .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
   .cad-go[disabled]{opacity:.65;cursor:wait}
   .cad-sum a{color:inherit;text-decoration:underline;font-weight:600}
@@ -941,9 +945,12 @@ document.querySelectorAll('.plan .btn').forEach(el=>{const a=el.tagName==='A'?el
 </script>
 <div class="social-dock" id="socialDock" aria-label="Redes sociais">
   <a class="sd-wa" href="https://wa.me/qr/SNTL5WLVU7B3H1" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.9 21.1l4.5-1.2A9.2 9.2 0 1 0 12 2.8z"/><path fill="#25D366" d="M9.1 7.3c.2-.4.6-.4.9 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.4.7 0 .9-.7.6-1.5.8-2.3.6-2.2-.6-4-2.4-4.6-4.6-.2-.8 0-1.6.6-2.3z"/></svg></a>
-  <a class="sd-ig" href="#" title="Instagram (link em breve)" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
-  <a class="sd-fb" href="#" title="Facebook (link em breve)" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h2.5V4.5H14c-2.5 0-4.5 2-4.5 4.5v2.5H7V15h2.5v6.5H13V15h2.6l.4-3.5H13V9.5c0-.8.7-1.5 1-1.5z"/></svg></a>
+  <a class="sd-ig" href="#" data-soon="Em breve" aria-label="Instagram (em breve)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+  <a class="sd-fb" href="#" data-soon="Em breve" aria-label="Facebook (em breve)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h2.5V4.5H14c-2.5 0-4.5 2-4.5 4.5v2.5H7V15h2.5v6.5H13V15h2.6l.4-3.5H13V9.5c0-.8.7-1.5 1-1.5z"/></svg></a>
 </div>
+<script>
+document.querySelectorAll('.social-dock a[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.classList.add('show-soon');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('show-soon'),1800);}));
+</script>
 <script>
 (function(){
   var d=document.getElementById('socialDock'); if(!d) return;
