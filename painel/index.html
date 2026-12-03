@@ -157,6 +157,7 @@ tr{transition:background .15s}tbody tr:hover{background:var(--ice)}
       <button class="aba on" data-v="geral">Visão geral</button>
       <button class="aba" data-v="disparo">Disparo de e-mails</button>
       <button class="aba" data-v="caixa">Respostas e devoluções<span class="q" id="qcaixa" hidden></span></button>
+      <button class="aba" data-v="perguntas">Perguntas do site<span class="q" id="qperg" hidden></span></button>
       <button class="aba" data-v="site">Site</button>
       <button class="aba" data-v="sistema">Automação e skills</button>
     </nav>
@@ -349,6 +350,21 @@ tr{transition:background .15s}tbody tr:hover{background:var(--ice)}
       '<div class="card c6"><h3>' + ICON.chat + 'Respostas</h3>' + lista(cx.respostas || [], '', 'Nenhuma resposta ainda.') + '</div>' +
       '<div class="card c12"><h3>' + ICON.back + 'Devolvidos (endereço não existe ou caixa cheia)</h3>' + lista(cx.devolvidos || [], 'warn', 'Nenhum e-mail devolvido.') + '</div>' +
       '<div class="card c12 sub">Abrir o e-mail não pode ser medido de forma confiável (Gmail e Outlook bloqueiam), por isso o painel mostra o que dá para ter certeza: respostas, pedidos de saída e devoluções. Os endereços aparecem parcialmente escondidos.</div>' +
+      '</div></section>';
+
+    /* --- perguntas --- */
+    var pq = D.perguntas || {}, pend = pq.pendentes || [], resp = pq.respondidas || [], excl = pq.excluidas || [];
+    $('qperg').hidden = !pend.length; $('qperg').textContent = pend.length;
+    function cartaoP(x, tipo){
+      return '<div class="item"><div style="flex:1"><b>' + esc(x.nome) + '</b> <span class="sub">· ' + esc(x.contato) + ' · ' + esc(x.data) + (tipo ? ' · ' + esc(x.status) : '') + '</span>' +
+        '<div class="s">“' + esc(x.pergunta) + '”</div>' + (x.resposta ? '<div class="sub" style="margin-top:6px"><b>Resposta:</b> ' + esc(x.resposta) + '</div>' : '') + '</div></div>';
+    }
+    function listaP(arr, vazio, tipo){ return arr.length ? arr.map(function(x){ return cartaoP(x, tipo); }).join('') : '<div class="sub">' + vazio + '</div>'; }
+    html += '<section class="view" id="v-perguntas">' + (pq.ok ? '' : '<div class="aviso">⚠️ Não consegui ler as perguntas (' + esc(pq.motivo || 'sem dados') + ').</div>') + '<div class="grid">' +
+      kpi('c4', 'chat', pend.length, 'aguardando resposta') + kpi('c4', 'user', resp.length, 'respondidas (no site)') + kpi('c4', 'stop', excl.length, 'excluídas ou bloqueadas') +
+      '<div class="card c12"><h3>' + ICON.chat + 'Aguardando resposta (prazo: 24 h)</h3>' + (pend.length ? '<div class="aviso">O Claude verifica 2x por dia e responde. Para responder você mesmo, peça: “responde a pergunta do site”.</div>' : '') + listaP(pend, 'Nenhuma pergunta esperando.') + '</div>' +
+      '<div class="card c6"><h3>' + ICON.user + 'Respondidas</h3>' + listaP(resp, 'Nenhuma ainda.') + '</div>' +
+      '<div class="card c6"><h3>' + ICON.stop + 'Excluídas / bloqueadas (não aparecem no site)</h3>' + listaP(excl, 'Nenhuma.', true) + '</div>' +
       '</div></section>';
 
     /* --- site --- */

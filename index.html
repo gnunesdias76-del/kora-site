@@ -369,6 +369,23 @@ footer .f-bottom a{color:var(--cyan);text-decoration:none}
   .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
   .cad-go[disabled]{opacity:.65;cursor:wait}
   .cad-sum a{color:inherit;text-decoration:underline;font-weight:600}
+
+/* perguntas */
+.pq-card{box-shadow:0 20px 50px rgba(6,32,42,.12)}
+#perguntas .cad-side h2{color:var(--navy)}
+.cf textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font:500 16px Inter,sans-serif;color:var(--navy);background:#fff;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.cf textarea:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,196,230,.2)}
+.pq-cont{display:block;text-align:right;font-size:12.5px;color:#6b7f86;margin:4px 0 10px}
+.pq-nota{font-size:13px;color:#6b7f86;margin:12px 0 0;text-align:center}
+.pq-nota a{color:inherit;text-decoration:underline}
+.pq-lista{margin-top:28px;display:grid;gap:14px}
+.pq-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.pq-item .q{font-weight:600;margin:0 0 4px}
+.pq-item .who{font-size:13px;color:#6b7f86;margin:0 0 10px}
+.pq-item .a{margin:0;padding:12px 14px;border-radius:12px;background:rgba(0,196,230,.08);font-size:15px}
+.pq-item .a b{display:block;font-size:12.5px;letter-spacing:.04em;color:var(--navy);margin-bottom:4px}
+.pq-vazio{color:#6b7f86;font-size:15px}
+.pq-ok h3{margin:0 0 8px}
 </style>
 </head>
 <body><script>window.SEG_IMG={"Ótica":"img/segmento-otica.jpg","Loja de calçados":"img/segmento-loja-de-calcados.jpg","Autopeças":"img/segmento-autopecas.jpg","Materiais de construção":"img/segmento-materiais-de-construcao.jpg","Restaurante":"img/segmento-restaurante.jpg","Transportadora":"img/segmento-transportadora.jpg","Loja de roupas":"img/segmento-loja-de-roupas.jpg"};</script>
@@ -534,6 +551,32 @@ footer .f-bottom a{color:var(--cyan);text-decoration:none}
     </div></section>
     <section class="alt"><div class="wrap"><div class="promo"><div class="promo-days">7<small>dias grátis</small></div><div><span class="tag">// oferta por tempo limitado</span><h2>Teste a KORA sem compromisso</h2><p class="lead">Cadastre-se agora e ganhe 7 dias grátis para conferir se o sistema vale a pena para o seu negócio. Válido para cadastros até 25 de dezembro.</p><a class="cadastro" href="#cadastro" style="display:inline-block;margin-top:26px;width:auto;height:auto;padding:16px 30px;font-size:17px">Quero meus 7 dias grátis</a></div></div></div></section>
 
+  <section class="alt" id="perguntas">
+    <div class="wrap"><div class="cad-grid">
+      <div class="cad-side">
+        <span class="tag">// perguntas</span>
+        <h2>Ficou com alguma dúvida? Pergunte aqui</h2>
+        <p class="lead">Respondemos em até 24 horas. Sua pergunta aparece aqui depois de respondida. Seu e-mail ou WhatsApp nunca é publicado: usamos só para avisar você da resposta.</p>
+        <div class="pq-lista" id="pqLista" aria-live="polite"><p class="pq-vazio">Ainda não há perguntas respondidas. Seja o primeiro a perguntar!</p></div>
+      </div>
+      <div>
+        <form class="cad-card pq-card" id="pqForm" novalidate>
+          <div class="cf"><label class="cl" for="pqNome">Seu nome</label><input type="text" id="pqNome" name="nome" autocomplete="name" maxlength="60"><p class="cer" id="pqErrNome" role="alert"></p></div>
+          <div class="cf"><label class="cl" for="pqContato">E-mail ou WhatsApp</label><input type="text" id="pqContato" name="contato" autocomplete="email" maxlength="120" placeholder="nome@exemplo.com ou (00) 00000-0000"><p class="cer" id="pqErrContato" role="alert"></p></div>
+          <div class="cf"><label class="cl" for="pqTexto">Sua pergunta</label><textarea id="pqTexto" name="pergunta" maxlength="600" placeholder="Ex.: A KORA emite NFC-e para restaurante?"></textarea><span class="pq-cont" id="pqCont">0/600</span><p class="cer" id="pqErrTexto" role="alert"></p></div>
+          <div class="hp" aria-hidden="true"><label for="pqSite">Não preencha este campo</label><input type="text" id="pqSite" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="cad-sum" id="pqSum" role="alert"></p>
+          <button class="btn cad-go" type="submit">Publicar pergunta <span class="ar">→</span></button>
+          <p class="pq-nota">Ao enviar, você concorda com a <a href="#privacidade">política de privacidade</a>.</p>
+        </form>
+        <div class="cad-card pq-card pq-ok" id="pqOk" hidden role="status">
+          <h3>Pergunta enviada!</h3>
+          <p>Obrigado. Vamos responder em até 24 horas e avisar você no contato informado. A resposta também aparece aqui no site.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
   <section class="dark" id="cadastro">
     <div class="wrap"><div class="cad-grid">
       <div class="cad-side">
@@ -634,7 +677,7 @@ footer .f-bottom a{color:var(--cyan);text-decoration:none}
   
 </main>
 
-<section id="privacidade" class="alt view"><div class="wrap" style="max-width:860px"><a class="back" href="#">← Voltar para a KORA</a><span class="tag">// privacidade</span><h2>Política de privacidade</h2><p class="legal"><b>Quais dados coletamos.</b> No cadastro: nome completo ou razão social, CPF ou CNPJ, e-mail, telefone com DDD, cidade, estado, segmento do negócio, plano escolhido e situação do certificado digital. Também guardamos os dados de produtos e clientes que você cadastrar no sistema.</p><p class="legal"><b>Para que usamos.</b> Para operar o sistema, emitir as notas fiscais, entrar em contato sobre o seu cadastro (inclusive pelo WhatsApp), enviar comunicações sobre o serviço e melhorar a plataforma. Você só recebe novidades por e-mail se marcar essa opção.</p><p class="legal"><b>Base legal.</b> O tratamento segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p><p class="legal"><b>Compartilhamento.</b> Não vendemos seus dados. Eles são compartilhados apenas com provedores necessários à operação, como hospedagem, e quando a lei exigir.</p><p class="legal"><b>Segurança.</b> Usamos conexão criptografada (HTTPS), controle de acesso por usuário e armazenamento em nuvem com acesso restrito à equipe responsável pelo atendimento.</p><p class="legal"><b>Por quanto tempo guardamos.</b> Os dados do cadastro ficam guardados enquanto houver relação comercial ou interesse em contratar a KORA. Se você não contratar, eles são excluídos em até 12 meses após o último contato. Dados fiscais seguem os prazos exigidos pela legislação tributária.</p><p class="legal"><b>Seus direitos.</b> Você pode confirmar, acessar, corrigir, exportar e excluir seus dados pelo e-mail korasuporte1@gmail.com. A controladora dos dados é a KORA, CNPJ 63.436.121/0001-09. Respondemos às solicitações em até 15 dias.</p><p class="legal"><b>Encarregado de dados (DPO).</b> O canal de comunicação com o encarregado pelo tratamento de dados pessoais é o e-mail korasuporte1@gmail.com. Se não ficar satisfeito com a resposta, você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p><p class="legal"><b>Cookies.</b> Usamos apenas os cookies necessários ao funcionamento do site.</p></div></section>
+<section id="privacidade" class="alt view"><div class="wrap" style="max-width:860px"><a class="back" href="#">← Voltar para a KORA</a><span class="tag">// privacidade</span><h2>Política de privacidade</h2><p class="legal"><b>Quais dados coletamos.</b> No cadastro: nome completo ou razão social, CPF ou CNPJ, e-mail, telefone com DDD, cidade, estado, segmento do negócio, plano escolhido e situação do certificado digital. Também guardamos os dados de produtos e clientes que você cadastrar no sistema.</p><p class="legal"><b>Perguntas no site.</b> Na seção de perguntas pedimos seu nome e um e-mail ou WhatsApp. O contato é usado só para avisar você da resposta e nunca é publicado. A pergunta e a resposta podem aparecer no site com o seu primeiro nome. Perguntas ofensivas ou sem relação com a KORA são excluídas. Para apagar sua pergunta, escreva para korasuporte1@gmail.com.</p><p class="legal"><b>Para que usamos.</b> Para operar o sistema, emitir as notas fiscais, entrar em contato sobre o seu cadastro (inclusive pelo WhatsApp), enviar comunicações sobre o serviço e melhorar a plataforma. Você só recebe novidades por e-mail se marcar essa opção.</p><p class="legal"><b>Base legal.</b> O tratamento segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p><p class="legal"><b>Compartilhamento.</b> Não vendemos seus dados. Eles são compartilhados apenas com provedores necessários à operação, como hospedagem, e quando a lei exigir.</p><p class="legal"><b>Segurança.</b> Usamos conexão criptografada (HTTPS), controle de acesso por usuário e armazenamento em nuvem com acesso restrito à equipe responsável pelo atendimento.</p><p class="legal"><b>Por quanto tempo guardamos.</b> Os dados do cadastro ficam guardados enquanto houver relação comercial ou interesse em contratar a KORA. Se você não contratar, eles são excluídos em até 12 meses após o último contato. Dados fiscais seguem os prazos exigidos pela legislação tributária.</p><p class="legal"><b>Seus direitos.</b> Você pode confirmar, acessar, corrigir, exportar e excluir seus dados pelo e-mail korasuporte1@gmail.com. A controladora dos dados é a KORA, CNPJ 63.436.121/0001-09. Respondemos às solicitações em até 15 dias.</p><p class="legal"><b>Encarregado de dados (DPO).</b> O canal de comunicação com o encarregado pelo tratamento de dados pessoais é o e-mail korasuporte1@gmail.com. Se não ficar satisfeito com a resposta, você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p><p class="legal"><b>Cookies.</b> Usamos apenas os cookies necessários ao funcionamento do site.</p></div></section>
 <section id="termos" class="view"><div class="wrap" style="max-width:860px"><a class="back" href="#">← Voltar para a KORA</a><span class="tag">// termos</span><h2>Termos de uso</h2><p class="legal"><b>Aceitação.</b> Ao criar conta ou usar a KORA, você concorda com estes termos.</p><p class="legal"><b>Conta.</b> Você é responsável por manter seu acesso em sigilo e pelas atividades realizadas na sua conta.</p><p class="legal"><b>Uso.</b> O sistema deve ser usado para fins lícitos e para a gestão do próprio negócio.</p><p class="legal"><b>Notas fiscais.</b> O conteúdo fiscal emitido é de responsabilidade do usuário, que deve manter o certificado digital e os dados corretos.</p><p class="legal"><b>Disponibilidade e atualizações.</b> Buscamos manter o sistema disponível e podemos atualizar funcionalidades, avisando sobre mudanças relevantes.</p><p class="legal"><b>Planos.</b> Valores e condições são definidos no plano contratado.</p><p class="legal"><b>Alterações.</b> Estes termos podem ser atualizados, e a mudança será comunicada na plataforma.</p><p class="legal"><b>Identificação.</b> KORA, CNPJ 63.436.121/0001-09, contato: korasuporte1@gmail.com.</p></div></section>
 <section id="suporte" class="alt view"><div class="wrap" style="max-width:860px"><a class="back" href="#">← Voltar para a KORA</a><span class="tag">// suporte</span><h2>Central de suporte</h2><p class="lead">Encontre ajuda rápida ou fale com a nossa equipe pelo WhatsApp.</p><div class="sup-hl"><p class="sup-tag">ATENDIMENTO HUMANO · DADOS PROTEGIDOS</p><h3>Fale com a nossa equipe pelo WhatsApp</h3><p>Atendimento rápido, de pessoa para pessoa. Chame no WhatsApp ou mande um e-mail para korasuporte1@gmail.com. Seus dados trafegam com criptografia e ficam guardados com acesso restrito.</p></div><div class="contact-banner">
   <p class="cb-tag">FALE COM A GENTE</p>
@@ -762,6 +805,7 @@ footer .f-bottom a{color:var(--cyan);text-decoration:none}
       <a href="#segmentos">Segmentos</a>
       <a href="#planos">Planos</a>
       <a href="#faq-completo">Dúvidas</a>
+      <a href="#perguntas">Perguntas</a>
       <a href="#suporte">Suporte</a>
       <a href="#sobre">Sobre nós</a>
     </div>
@@ -1054,6 +1098,51 @@ document.querySelectorAll('.social-dock a[data-soon]').forEach(a=>a.addEventList
     fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados),signal:ctrl?ctrl.signal:undefined})
       .then(function(){clearTimeout(timer);sucesso();})
       .catch(function(){clearTimeout(timer);falha();});
+  });
+})();
+</script>
+<script>
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbwcliIQDDLGC1KbvzOb5ppr8UjhHAoqjOeWg38xtovVWLFy_s6Sgqp3QY1weo6QB7g/exec';
+  var form=document.getElementById('pqForm'); if(!form) return;
+  var lista=document.getElementById('pqLista'), ok=document.getElementById('pqOk'), sum=document.getElementById('pqSum');
+  var nome=document.getElementById('pqNome'), cont=document.getElementById('pqContato'), txt=document.getElementById('pqTexto');
+  var cnt=document.getElementById('pqCont'), hp=document.getElementById('pqSite'), btn=form.querySelector('.cad-go'), t0=Date.now();
+  var pronto=/^https:\/\/script\.google\.com\//.test(API);
+  function el(tag,cls,texto){var e=document.createElement(tag);if(cls)e.className=cls;if(texto!=null)e.textContent=texto;return e;}
+  function mostra(itens){
+    if(!itens||!itens.length)return;
+    lista.innerHTML='';
+    itens.forEach(function(i){
+      var box=el('div','pq-item');
+      box.appendChild(el('p','q',i.pergunta));
+      box.appendChild(el('p','who',(i.nome||'Visitante')+(i.data?' · '+String(i.data).split(' ')[0]:'')));
+      var a=el('p','a');a.appendChild(el('b',null,'RESPOSTA DA KORA'));a.appendChild(document.createTextNode(i.resposta||''));
+      box.appendChild(a);lista.appendChild(box);
+    });
+  }
+  if(pronto){fetch(API+'?acao=publicas').then(function(r){return r.json();}).then(function(d){if(d&&d.ok)mostra(d.perguntas);}).catch(function(){});}
+  txt.addEventListener('input',function(){cnt.textContent=txt.value.length+'/600';});
+  function err(id,m){document.getElementById(id).textContent=m;}
+  function contatoOk(v){if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return true;var d=v.replace(/\D/g,'');return d.length===10||d.length===11||(d.length===13&&d.indexOf('55')===0);}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();sum.classList.remove('on');
+    var n=nome.value.trim(),c=cont.value.trim(),t=txt.value.trim(),bad=false;
+    if(n.length<2){err('pqErrNome','Digite seu nome.');bad=true;}else err('pqErrNome','');
+    if(!contatoOk(c)){err('pqErrContato','Digite um e-mail válido ou um WhatsApp com DDD.');bad=true;}else err('pqErrContato','');
+    if(t.length<5){err('pqErrTexto','Escreva sua pergunta.');bad=true;}else err('pqErrTexto','');
+    if(bad)return;
+    function sucesso(){form.hidden=true;ok.hidden=false;ok.scrollIntoView({block:'center'});}
+    if(hp.value||Date.now()-t0<3000){sucesso();return;}
+    if(!pronto){sum.textContent='As perguntas estarão disponíveis em breve. Enquanto isso, fale com a gente no WhatsApp (73) 98101-4762.';sum.classList.add('on');return;}
+    var txtBtn=btn.innerHTML;btn.disabled=true;btn.textContent='Enviando…';
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort();},15000);
+    fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({nome:n,contato:c,pergunta:t,website:hp.value,tempo:Date.now()-t0}),signal:ctrl?ctrl.signal:undefined})
+      .then(function(){clearTimeout(timer);sucesso();})
+      .catch(function(){clearTimeout(timer);btn.disabled=false;btn.innerHTML=txtBtn;
+        sum.textContent='Não conseguimos enviar agora. Tente de novo em instantes ou fale no WhatsApp (73) 98101-4762.';sum.classList.add('on');});
   });
 })();
 </script>
