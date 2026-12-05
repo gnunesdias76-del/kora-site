@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://crm.sistemakora.com.br; base-uri 'self'; form-action 'none'; object-src 'none'">
+<title>Escritório KORA</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<canvas id="cena" aria-label="Escritório virtual da KORA em visão isométrica"></canvas>
+
+<header>
+  <div class="marca"><span class="logo">K</span><div><h1>Escritório KORA</h1><p>visão geral da empresa</p></div></div>
+  <div class="dir"><a id="voltarPainel" href="../" hidden>← Painel</a><span id="modo" class="demo">DEMONSTRAÇÃO</span><span id="hora"></span><button id="abrirEquipe">Equipe</button></div>
+</header>
+
+<aside>
+  <h2>Equipe</h2>
+  <div id="resumo"></div>
+  <ul id="lista"></ul>
+  <p class="legenda"><i class="trabalhando"></i>trabalhando <i class="aguardando"></i>esperando você <i class="livre"></i>livre</p>
+</aside>
+
+<nav>
+  <button id="zoomMais" title="Aproximar">+</button>
+  <button id="zoomMenos" title="Afastar">−</button>
+  <button id="centralizar" title="Ver o escritório inteiro">⤢</button>
+</nav>
+<div id="dica">Arraste para mover · roda do mouse para aproximar · clique num boneco para destacar</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
