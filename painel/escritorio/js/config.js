@@ -34,7 +34,7 @@ export const AGENTES = [
 
 // Quando o escritório é aberto pelo site (painel), ele busca os status ao vivo aqui.
 // Fica vazio até o servidor do CRM existir; aí vira 'https://crm.sistemakora.com.br/escritorio/estado'.
-export const RELAY = { url: '' };
+export const RELAY = { url: 'https://crm.sistemakora.com.br/escritorio/estado' };
 
 // Mensageiro: anda pelo escritório levando tarefas de um setor para outro.
 export const MENSAGEIRO = { id: 'mensageiro', nome: 'Mensageiro', setor: 'Corredor',
